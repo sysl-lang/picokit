@@ -137,10 +137,10 @@ boot() -> int =
     val wireless = init()
 
     wait_for_terminal()
-    print("the Pico Breadboard Kit, in sysl")
+    println("the Pico Breadboard Kit, in sysl")
 
     if !wireless
-        print("no wireless chip — a plain Pico, or the CMake project linked no cyw43 support")
+        println("no wireless chip — a plain Pico, or the CMake project linked no cyw43 support")
 
     gpio.output(LED_D1)
     gpio.output(LED_D2)
@@ -173,8 +173,8 @@ boot() -> int =
     var inverted = true
     invert(&display, inverted)
 
-    print(s"panel up — ${display.width} by ${display.height} at ${spi.rate(PERI_HZ, 2, 1)} Hz")
-    print("BTN1 toggles inversion — the bars should read red, green, blue on black")
+    println(s"panel up — ${display.width} by ${display.height} at ${spi.rate(PERI_HZ, 2, 1)} Hz")
+    println("BTN1 toggles inversion — the bars should read red, green, blue on black")
 
     clear(&display, rgb565(0, 0, 0))
 
@@ -205,10 +205,10 @@ boot() -> int =
             if now_1
                 inverted = !inverted
                 invert(&display, inverted)
-                print(if inverted then "inversion on" else "inversion off")
+                println(if inverted then "inversion on" else "inversion off")
 
         if now_2 != last_2
-            print(if now_2 then "BTN2 down" else "BTN2 up")
+            println(if now_2 then "BTN2 down" else "BTN2 up")
             last_2 = now_2
 
         sleep(50.ms)
